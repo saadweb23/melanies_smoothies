@@ -1,6 +1,5 @@
 # Import python packages
 import streamlit as st
-from snowflake.snowpark.functions import col
 
 # Write directly to the app
 st.title('My Parents New Healthy Diner')
@@ -15,8 +14,8 @@ st.write('The name on your Smoothie will be:', name_on_order)
 cnx = st.connection("snowflake")
 session = cnx.session()
 
-# Fetch FRUIT_NAME values cleanly from Snowflake into a Python list
-fruit_rows = session.table("smoothies.public.fruit_options").select(col("FRUIT_NAME")).collect()
+# Use column name string directly instead of col()
+fruit_rows = session.table("smoothies.public.fruit_options").select("FRUIT_NAME").collect()
 fruit_list = [row["FRUIT_NAME"] for row in fruit_rows]
 
 ingredients_list = st.multiselect(
